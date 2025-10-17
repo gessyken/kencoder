@@ -127,6 +127,13 @@ class AppViewModel: ObservableObject {
             }
             
             print("📄 \(regularFiles.count) fichier(s) trouvé(s) dans le dossier")
+            
+            // Ouvrir automatiquement le premier fichier si disponible
+            if let firstFile = regularFiles.first {
+                print("🔄 Ouverture automatique du premier fichier: \(firstFile.lastPathComponent)")
+                openDocumentFromURL(firstFile)
+            }
+            
         } catch {
             print("⚠️ Erreur lors de la lecture du dossier: \(error)")
         }
