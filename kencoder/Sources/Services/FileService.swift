@@ -304,7 +304,7 @@ class FileService: ObservableObject {
         DispatchQueue.main.async {
             let alert = NSAlert()
             alert.messageText = "Erreur"
-            alert.informativeText = error.localizedDescription ?? "Une erreur inconnue est survenue"
+            alert.informativeText = error.localizedDescription
             alert.alertStyle = .critical
             alert.addButton(withTitle: "OK")
             alert.runModal()

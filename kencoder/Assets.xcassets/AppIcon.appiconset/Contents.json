@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "kencoder-logo.png",
+      "filename" : "icon_16x16.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "16x16"
@@ -12,7 +12,7 @@
       "size" : "16x16"
     },
     {
-      "filename" : "kencoder-logo.png",
+      "filename" : "icon_32x32.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "32x32"
@@ -23,7 +23,7 @@
       "size" : "32x32"
     },
     {
-      "filename" : "kencoder-logo.png",
+      "filename" : "icon_128x128.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "128x128"
@@ -34,7 +34,7 @@
       "size" : "128x128"
     },
     {
-      "filename" : "kencoder-logo.png",
+      "filename" : "icon_256x256.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "256x256"
@@ -45,12 +45,13 @@
       "size" : "256x256"
     },
     {
-      "filename" : "kencoder-logo.png",
+      "filename" : "icon_512x512.png",
       "idiom" : "mac",
       "scale" : "1x",
       "size" : "512x512"
     },
     {
+      "filename" : "kencoder-logo.png",
       "idiom" : "mac",
       "scale" : "2x",
       "size" : "512x512"

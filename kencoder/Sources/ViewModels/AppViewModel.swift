@@ -186,7 +186,7 @@ class AppViewModel: ObservableObject {
     private func setupObservers() {
         // Observer les changements du FileService
         fileService.$currentFile
-            .sink { [weak self] _ in
+            .sink { _ in
                 // Réactions aux changements de fichier
             }
             .store(in: &cancellables)
