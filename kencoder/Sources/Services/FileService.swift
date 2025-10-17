@@ -115,6 +115,14 @@ class FileService: ObservableObject {
             return nil
         }
         
+        // Démarrer l'accès security-scoped pour le dossier
+        // Cela donne accès au dossier ET à tous ses fichiers
+        if url.startAccessingSecurityScopedResource() {
+            print("✅ Accès au dossier autorisé: \(url.path)")
+        } else {
+            print("⚠️ Impossible d'accéder au dossier: \(url.path)")
+        }
+        
         return url
     }
     
