@@ -17,6 +17,7 @@
 Bienvenue dans **KenCoder**, votre éditeur de code macOS natif optimisé pour le développement web.
 
 KenCoder est conçu pour offrir une expérience d'édition fluide avec :
+
 - ✨ Coloration syntaxique en temps réel
 - 📁 Gestion de projets multi-fichiers
 - 🎨 Interface sombre élégante
@@ -63,6 +64,7 @@ Au lancement, vous verrez l'écran d'accueil avec trois options :
 ### Sidebar (barre latérale)
 
 La sidebar affiche l'arborescence du projet :
+
 - 📁 Dossiers (clic pour expand/collapse)
 - 📄 Fichiers (clic pour ouvrir)
 - 🔍 Hiérarchie complète du projet
@@ -70,6 +72,7 @@ La sidebar affiche l'arborescence du projet :
 ### Onglets
 
 Les onglets permettent de travailler sur plusieurs fichiers :
+
 - Nom du fichier + icône selon le type
 - `•` indique un fichier modifié non sauvegardé
 - `×` pour fermer l'onglet
@@ -77,6 +80,7 @@ Les onglets permettent de travailler sur plusieurs fichiers :
 ### Status Bar
 
 En bas de l'écran :
+
 - **Nom du fichier** - Fichier actif
 - **Langage** - Type détecté (HTML, CSS, JS, PHP...)
 - **Ligne, Col** - Position du curseur
@@ -90,28 +94,33 @@ En bas de l'écran :
 ### 1. Gestion de Fichiers
 
 #### Ouvrir
+
 - **⌘O** : Ouvrir un fichier
 - **⌘⇧O** : Ouvrir un dossier (projet)
 - **Glisser-déposer** : Déposer un fichier sur l'icône
 
 #### Sauvegarder
+
 - **⌘S** : Sauvegarder
 - **⌘⇧S** : Sauvegarder sous...
 - L'indicateur `•` disparaît après sauvegarde
 
 #### Fermer
+
 - **⌘W** : Fermer l'onglet actif
 - Confirmation si fichier modifié
 
 ### 2. Édition de Texte
 
 #### Opérations de base
+
 - **⌘C** / **⌘V** / **⌘X** : Copier/Coller/Couper
 - **⌘Z** : Annuler
 - **⌘⇧Z** : Rétablir
 - **⌘A** : Tout sélectionner
 
 #### Sélection
+
 - **Double-clic** : Sélectionner un mot
 - **Triple-clic** : Sélectionner une ligne
 - **Shift + flèches** : Étendre la sélection
@@ -121,11 +130,13 @@ En bas de l'écran :
 **Ouvrir** : ⌘F
 
 #### Options
+
 - 🔤 **Respecter la casse** : Recherche sensible à la casse
 - ⭐️ **Regex** : Utiliser expressions régulières
 - ⬆️⬇️ **Navigation** : Occurrence précédente/suivante
 
 #### Remplacer
+
 1. Cliquer sur `▼` pour afficher "Remplacer par"
 2. Entrer le texte de remplacement
 3. **Remplacer** : Remplacer occurrence actuelle
@@ -136,11 +147,13 @@ En bas de l'écran :
 **Ouvrir** : ⌘⇧P
 
 La Command Palette donne accès rapide à toutes les commandes :
+
 - Taper pour filtrer
 - ↑↓ pour naviguer
 - ⏎ pour exécuter
 
 Commandes disponibles :
+
 - Nouveau fichier
 - Ouvrir fichier/dossier
 - Sauvegarder
@@ -154,22 +167,26 @@ Commandes disponibles :
 KenCoder colore automatiquement selon le type de fichier :
 
 **HTML**
+
 - Tags : `<div>`, `</div>`
 - Attributs : `class=""`, `id=""`
 - Commentaires : `<!-- -->`
 
 **CSS**
+
 - Sélecteurs : `.class`, `#id`, `body`
 - Propriétés : `color:`, `font-size:`
 - Valeurs : couleurs, unités, nombres
 
 **JavaScript**
+
 - Keywords : `const`, `let`, `function`, `if`, `return`
 - Strings : `"..."`, `'...'`, `` `...` ``
 - Functions : `myFunction()`
 - Comments : `//` et `/* */`
 
 **PHP**
+
 - Tags : `<?php`, `?>`
 - Variables : `$var`
 - Keywords : `echo`, `if`, `foreach`
@@ -187,6 +204,7 @@ Pour les fichiers HTML, un aperçu en temps réel est disponible :
 #### Serveur Local
 
 Pour tester avec des ressources externes :
+
 1. Cliquer sur "Démarrer serveur"
 2. Le serveur démarre sur `http://localhost:8000`
 3. Accéder depuis le navigateur
@@ -195,6 +213,7 @@ Pour tester avec des ressources externes :
 ### 7. Intégration Git
 
 Si votre projet est un repository Git :
+
 - 📊 **Statut** : Fichiers modifiés affichés dans sidebar
 - ✅ **Commit** : Créer des commits depuis l'app
 - 🌿 **Branches** : Voir la branche actuelle
@@ -204,33 +223,36 @@ Si votre projet est un repository Git :
 ## ⌨️ Raccourcis Clavier
 
 ### Fichiers
-| Raccourci | Action |
-|-----------|--------|
-| ⌘N | Nouveau fichier |
-| ⌘O | Ouvrir fichier |
-| ⌘⇧O | Ouvrir dossier |
-| ⌘S | Sauvegarder |
-| ⌘⇧S | Sauvegarder sous... |
-| ⌘W | Fermer onglet |
+
+| Raccourci | Action              |
+| --------- | ------------------- |
+| ⌘N        | Nouveau fichier     |
+| ⌘O        | Ouvrir fichier      |
+| ⌘⇧O       | Ouvrir dossier      |
+| ⌘S        | Sauvegarder         |
+| ⌘⇧S       | Sauvegarder sous... |
+| ⌘W        | Fermer onglet       |
 
 ### Édition
-| Raccourci | Action |
-|-----------|--------|
-| ⌘C | Copier |
-| ⌘V | Coller |
-| ⌘X | Couper |
-| ⌘Z | Annuler |
-| ⌘⇧Z | Rétablir |
-| ⌘A | Tout sélectionner |
-| ⌘F | Rechercher |
+
+| Raccourci | Action            |
+| --------- | ----------------- |
+| ⌘C        | Copier            |
+| ⌘V        | Coller            |
+| ⌘X        | Couper            |
+| ⌘Z        | Annuler           |
+| ⌘⇧Z       | Rétablir          |
+| ⌘A        | Tout sélectionner |
+| ⌘F        | Rechercher        |
 
 ### Navigation
-| Raccourci | Action |
-|-----------|--------|
-| ⌘⇧P | Command Palette |
-| ⌘P | Ouvrir rapidement |
-| ⌘B | Basculer sidebar |
-| ⌘, | Préférences |
+
+| Raccourci | Action            |
+| --------- | ----------------- |
+| ⌘⇧P       | Command Palette   |
+| ⌘P        | Ouvrir rapidement |
+| ⌘B        | Basculer sidebar  |
+| ⌘,        | Préférences       |
 
 ---
 
@@ -241,26 +263,33 @@ Si votre projet est un repository Git :
 ### Éditeur
 
 **Taille de police** : 10-24 pt (défaut : 14pt)
+
 - Ajuster la lisibilité selon votre écran
 
 **Taille de tabulation** : 2, 4 ou 8 espaces
+
 - Standard : 4 espaces
 
 **Utiliser des espaces** : ON/OFF
+
 - Remplacer tabulations par espaces
 
 **Numéros de ligne** : ON/OFF
+
 - Afficher/masquer les line numbers
 
 **Retour à la ligne** : ON/OFF
+
 - Word wrap automatique
 
 **Sauvegarde auto** : ON/OFF
+
 - Sauvegarder automatiquement après modifications
 
 ### Apparence
 
 **Thème** : Sombre / Clair
+
 - Thème sombre : fond #0B0E14
 - Thème clair : fond #FAFAFA
 - ⚠️ Redémarrage requis
@@ -268,6 +297,7 @@ Si votre projet est un repository Git :
 ### Avancé
 
 **Réinitialiser l'application**
+
 - Efface toutes les préférences
 - Supprime la session sauvegardée
 - ⚠️ Action irréversible
@@ -334,4 +364,3 @@ A: Oui, prévu pour la version 0.2
 ## 🎉 Merci d'utiliser KenCoder !
 
 Version 0.1.0 MVP - Octobre 2025
-

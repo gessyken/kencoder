@@ -63,7 +63,7 @@ class FileService: ObservableObject {
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
-        panel.allowedContentTypes = [.plainText, .html, .css, .javascript, .json, .xml, .php]
+        panel.allowedContentTypes = [.plainText, .html, .json, .xml, .javascript, .php, .cssText]
         panel.message = "Choisissez un fichier à ouvrir"
         
         guard panel.runModal() == .OK, let url = panel.url else {
@@ -92,7 +92,7 @@ class FileService: ObservableObject {
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
-        panel.allowedContentTypes = [.plainText, .html, .css, .javascript, .json, .xml, .php]
+        panel.allowedContentTypes = [.plainText, .html, .json, .xml, .javascript, .php, .cssText]
         panel.message = "Choisissez un ou plusieurs fichiers à ouvrir"
         
         guard panel.runModal() == .OK else {
@@ -315,12 +315,24 @@ class FileService: ObservableObject {
 // MARK: - UTType Extensions
 
 extension UTType {
+    /// Type PHP (compatible macOS 13+)
     static let php: UTType = {
         UTType(filenameExtension: "php") ?? .plainText
     }()
     
+    /// Type JavaScript (compatible macOS 13+)
     static let javascript: UTType = {
         UTType(filenameExtension: "js") ?? .sourceCode
+    }()
+    
+    /// Type CSS (compatible macOS 13+)
+    /// Note: UTType.css n'existe que depuis macOS 15.0
+    static let cssText: UTType = {
+        if #available(macOS 15.0, *) {
+            return .css
+        } else {
+            return UTType(filenameExtension: "css") ?? UTType(mimeType: "text/css") ?? .plainText
+        }
     }()
 }
 
