@@ -34,9 +34,9 @@ struct WelcomeView: View {
                 
                 // Logo et titre
                 VStack(spacing: 16) {
-                    Image(systemName: "chevron.left.forwardslash.chevron.right")
-                        .font(.system(size: 80, weight: .light))
-                        .foregroundColor(Color(hex: "59C2FF"))
+                    // Afficher l'icône de l'app si disponible
+                    AppIconView()
+                        .frame(width: 120, height: 120)
                         .shadow(color: Color(hex: "59C2FF").opacity(0.3), radius: 20)
                     
                     Text("KenCoder")

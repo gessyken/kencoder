@@ -23,11 +23,14 @@ struct kencoderApp: App {
             ContentView()
                 .frame(minWidth: 800, minHeight: 600)
                 .environmentObject(appViewModel)
-                .sheet(isPresented: $showPreferences) {
-                    PreferencesView()
-                }
         }
         .windowStyle(.hiddenTitleBar)
+        
+        // Fenêtre séparée pour les préférences
+        Settings {
+            PreferencesView()
+                .frame(minWidth: 650, minHeight: 550)
+        }
         .commands {
             // Commandes de fichier
             CommandGroup(replacing: .newItem) {
@@ -64,13 +67,7 @@ struct kencoderApp: App {
                 .disabled(appViewModel.activeDocument == nil)
             }
             
-            // Commande Préférences
-            CommandGroup(replacing: .appSettings) {
-                Button("Préférences...") {
-                    showPreferences = true
-                }
-                .keyboardShortcut(",", modifiers: .command)
-            }
+            // Les préférences sont maintenant gérées automatiquement par Settings {}
         }
     }
 }
