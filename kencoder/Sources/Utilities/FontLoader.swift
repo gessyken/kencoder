@@ -29,11 +29,9 @@ class FontLoader {
     ///   - name: Nom du fichier de police (sans extension)
     ///   - extension: Extension du fichier (ttf, otf)
     private static func loadFont(named name: String, extension ext: String) {
-        // Chercher dans Resources/Fonts/
-        let resourcePath = "kencoder/Resources/Fonts"
-        
-        guard let bundle = Bundle.main.path(forResource: name, ofType: ext, inDirectory: resourcePath),
-              let fontData = try? Data(contentsOf: URL(fileURLWithPath: bundle)),
+        // Chercher directement dans le bundle (Resources/Fonts/ est déjà dans le bundle)
+        guard let fontURL = Bundle.main.url(forResource: name, withExtension: ext),
+              let fontData = try? Data(contentsOf: fontURL),
               let provider = CGDataProvider(data: fontData as CFData),
               let font = CGFont(provider) else {
             print("⚠️ Impossible de charger la police: \(name).\(ext)")

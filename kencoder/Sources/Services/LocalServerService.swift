@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Combine
 
 /// Service pour gérer un serveur HTTP local simple
 class LocalServerService: ObservableObject {

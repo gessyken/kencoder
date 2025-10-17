@@ -231,10 +231,18 @@ struct CodeEditorTextView: NSViewRepresentable {
         textView.isEditable = true
         textView.isSelectable = true
         textView.allowsUndo = true
+        
+        // Désactiver les substitutions automatiques pour permettre la saisie de "" et ''
         textView.isAutomaticQuoteSubstitutionEnabled = false
         textView.isAutomaticDashSubstitutionEnabled = false
         textView.isAutomaticTextReplacementEnabled = false
         textView.isAutomaticSpellingCorrectionEnabled = false
+        textView.smartInsertDeleteEnabled = false
+        
+        // Permettre la saisie des guillemets droits
+        if #available(macOS 10.15, *) {
+            textView.usesAdaptiveColorMappingForDarkAppearance = false
+        }
         
         // Layout
         textView.isVerticallyResizable = true

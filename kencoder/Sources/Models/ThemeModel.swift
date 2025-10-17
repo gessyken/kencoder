@@ -60,10 +60,9 @@ extension Theme {
     /// - Parameter name: Nom du fichier (sans .json)
     /// - Returns: Theme chargé, ou nil si erreur
     static func load(named name: String) -> Theme? {
-        let resourcePath = "kencoder/Resources/Themes"
-        
-        guard let bundle = Bundle.main.path(forResource: name, ofType: "json", inDirectory: resourcePath),
-              let data = try? Data(contentsOf: URL(fileURLWithPath: bundle)),
+        // Chercher directement dans le bundle
+        guard let themeURL = Bundle.main.url(forResource: name, withExtension: "json"),
+              let data = try? Data(contentsOf: themeURL),
               let theme = try? JSONDecoder().decode(Theme.self, from: data) else {
             print("⚠️ Impossible de charger le thème: \(name)")
             return nil
