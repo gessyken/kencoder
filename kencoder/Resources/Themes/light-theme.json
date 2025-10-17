@@ -1,0 +1,35 @@
+{
+  "name": "KenCoder Light",
+  "type": "light",
+  "colors": {
+    "background": "#FAFAFA",
+    "editor": "#FFFFFF",
+    "gutter": "#F5F5F5",
+    "selection": "#D6E9FF",
+    "cursor": "#FF6C00",
+    "foreground": "#3D3D3D",
+    "lineNumber": "#AFAFAF",
+    "lineNumberActive": "#6D6D6D",
+    "statusBar": "#F5F5F5",
+    "tabBackground": "#EBEBEB",
+    "tabActiveBackground": "#FFFFFF",
+    "sidebar": "#F5F5F5"
+  },
+  "syntax": {
+    "keyword": "#D73A49",
+    "function": "#6F42C1",
+    "variable": "#24292E",
+    "string": "#22863A",
+    "number": "#005CC5",
+    "comment": "#6A737D",
+    "type": "#005CC5",
+    "constant": "#005CC5",
+    "operator": "#D73A49",
+    "property": "#E36209",
+    "tag": "#22863A",
+    "attribute": "#6F42C1",
+    "value": "#032F62",
+    "punctuation": "#24292E"
+  }
+}
+

@@ -1,0 +1,35 @@
+{
+  "name": "KenCoder Dark",
+  "type": "dark",
+  "colors": {
+    "background": "#0B0E14",
+    "editor": "#0F1622",
+    "gutter": "#0A0E14",
+    "selection": "#253340",
+    "cursor": "#FFCC66",
+    "foreground": "#B3B1AD",
+    "lineNumber": "#4D5566",
+    "lineNumberActive": "#ACB6BF",
+    "statusBar": "#0A0E14",
+    "tabBackground": "#0F1622",
+    "tabActiveBackground": "#1C2433",
+    "sidebar": "#0A0E14"
+  },
+  "syntax": {
+    "keyword": "#FF8F40",
+    "function": "#FFB454",
+    "variable": "#B3B1AD",
+    "string": "#AAD94C",
+    "number": "#D2A6FF",
+    "comment": "#626A73",
+    "type": "#59C2FF",
+    "constant": "#FFEE99",
+    "operator": "#F29668",
+    "property": "#F07178",
+    "tag": "#39BAE6",
+    "attribute": "#FFB454",
+    "value": "#AAD94C",
+    "punctuation": "#B3B1AD"
+  }
+}
+
