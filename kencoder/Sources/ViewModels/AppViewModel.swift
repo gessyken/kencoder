@@ -103,7 +103,32 @@ class AppViewModel: ObservableObject {
             if let url = self.fileService.openFolder() {
                 self.projectFolder = url
                 self.showEditor = true
+                print("📂 Dossier de projet ouvert: \(url.path)")
+                
+                // Charger automatiquement les fichiers du dossier
+                self.loadFilesFromProjectFolder()
             }
+        }
+    }
+    
+    /// Charge les fichiers depuis le dossier de projet
+    private func loadFilesFromProjectFolder() {
+        guard let folder = projectFolder else { return }
+        
+        do {
+            let fileManager = FileManager.default
+            let files = try fileManager.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+            
+            // Filtrer pour ne garder que les fichiers (pas les dossiers)
+            let regularFiles = files.filter { url in
+                var isDirectory: ObjCBool = false
+                fileManager.fileExists(atPath: url.path, isDirectory: &isDirectory)
+                return !isDirectory.boolValue
+            }
+            
+            print("📄 \(regularFiles.count) fichier(s) trouvé(s) dans le dossier")
+        } catch {
+            print("⚠️ Erreur lors de la lecture du dossier: \(error)")
         }
     }
     
