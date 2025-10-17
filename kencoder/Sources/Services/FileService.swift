@@ -8,6 +8,7 @@
 import Foundation
 import AppKit
 import Combine
+import UniformTypeIdentifiers
 
 /// Erreurs possibles lors des opérations de fichiers
 enum FileError: LocalizedError {
@@ -62,9 +63,7 @@ class FileService: ObservableObject {
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
-        panel.allowedContentTypes = supportedFileTypes.compactMap { 
-            UTType(String($0))
-        }
+        panel.allowedContentTypes = [.plainText, .html, .css, .javascript, .json, .xml, .php]
         panel.message = "Choisissez un fichier à ouvrir"
         
         guard panel.runModal() == .OK, let url = panel.url else {
@@ -93,9 +92,7 @@ class FileService: ObservableObject {
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
-        panel.allowedContentTypes = supportedFileTypes.compactMap { 
-            UTType(String($0))
-        }
+        panel.allowedContentTypes = [.plainText, .html, .css, .javascript, .json, .xml, .php]
         panel.message = "Choisissez un ou plusieurs fichiers à ouvrir"
         
         guard panel.runModal() == .OK else {
@@ -318,7 +315,12 @@ class FileService: ObservableObject {
 // MARK: - UTType Extensions
 
 extension UTType {
-    static let php = UTType(filenameExtension: "php") ?? .plainText
-    static let javaScript = UTType(filenameExtension: "js") ?? .plainText
+    static let php: UTType = {
+        UTType(filenameExtension: "php") ?? .plainText
+    }()
+    
+    static let javascript: UTType = {
+        UTType(filenameExtension: "js") ?? .sourceCode
+    }()
 }
 
