@@ -201,7 +201,7 @@ class FileService: ObservableObject {
     @discardableResult
     func saveFileAs(content: String? = nil) -> URL? {
         let panel = NSSavePanel()
-        panel.allowedContentTypes = [.plainText, .html, .css, .javaScript, .php, .json, .xml]
+        panel.allowedContentTypes = [.plainText, .html, .json, .xml, .javascript, .php, .cssText]
         panel.canCreateDirectories = true
         panel.message = "Enregistrer le fichier"
         panel.nameFieldStringValue = currentFile?.lastPathComponent ?? "Sans titre.txt"
