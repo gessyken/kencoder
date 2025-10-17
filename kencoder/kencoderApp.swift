@@ -11,6 +11,7 @@ import SwiftUI
 @main
 struct kencoderApp: App {
     @StateObject private var appViewModel = AppViewModel()
+    @State private var showPreferences = false
     
     init() {
         // Charger les polices personnalisées au démarrage
@@ -22,6 +23,9 @@ struct kencoderApp: App {
             ContentView()
                 .frame(minWidth: 800, minHeight: 600)
                 .environmentObject(appViewModel)
+                .sheet(isPresented: $showPreferences) {
+                    PreferencesView()
+                }
         }
         .windowStyle(.hiddenTitleBar)
         .commands {
@@ -58,6 +62,14 @@ struct kencoderApp: App {
                 }
                 .keyboardShortcut("s", modifiers: [.command, .shift])
                 .disabled(appViewModel.activeDocument == nil)
+            }
+            
+            // Commande Préférences
+            CommandGroup(replacing: .appSettings) {
+                Button("Préférences...") {
+                    showPreferences = true
+                }
+                .keyboardShortcut(",", modifiers: .command)
             }
         }
     }

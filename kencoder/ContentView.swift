@@ -10,7 +10,7 @@ import SwiftUI
 /// Vue principale de l'application KenCoder
 /// Sert de conteneur pour la navigation et l'état global de l'app
 struct ContentView: View {
-    @StateObject private var viewModel = AppViewModel()
+    @EnvironmentObject var viewModel: AppViewModel
     
     var body: some View {
         ZStack {

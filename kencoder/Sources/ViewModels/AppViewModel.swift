@@ -59,8 +59,11 @@ class AppViewModel: ObservableObject {
     
     /// Ouvre un fichier via dialogue de sélection
     func openFile() {
-        if let url = fileService.openFile() {
-            openDocumentFromURL(url)
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            if let url = self.fileService.openFile() {
+                self.openDocumentFromURL(url)
+            }
         }
     }
     
@@ -95,9 +98,12 @@ class AppViewModel: ObservableObject {
     
     /// Ouvre un dossier de projet
     func openFolder() {
-        if let url = fileService.openFolder() {
-            projectFolder = url
-            showEditor = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else { return }
+            if let url = self.fileService.openFolder() {
+                self.projectFolder = url
+                self.showEditor = true
+            }
         }
     }
     
